@@ -1,0 +1,27 @@
+package br.com.tgercontrol.modulo.configuracao.controller;
+
+import br.com.tgercontrol.modulo.configuracao.dto.AutenticacaoRequest;
+import br.com.tgercontrol.modulo.configuracao.dto.AutenticacaoResposta;
+import br.com.tgercontrol.modulo.configuracao.service.AutenticacaoService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
+
+    private final AutenticacaoService autenticacaoService;
+
+    public AuthController(AutenticacaoService autenticacaoService) {
+        this.autenticacaoService = autenticacaoService;
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AutenticacaoResposta> login(@Valid @RequestBody AutenticacaoRequest request) {
+        return ResponseEntity.ok(autenticacaoService.autenticar(request));
+    }
+}

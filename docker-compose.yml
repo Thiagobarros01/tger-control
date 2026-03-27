@@ -1,0 +1,40 @@
+﻿version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: tger-db
+    environment:
+      POSTGRES_DB: tger_control
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    container_name: tger-backend
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/tger_control
+      DB_USER: postgres
+      DB_PASS: postgres
+      JWT_EMISSOR: tger-control
+      JWT_SEGREDO: troque-este-segredo-para-producao
+      JWT_EXPIRACAO_MINUTOS: 120
+    depends_on:
+      - db
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: tger-frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  db_data:
