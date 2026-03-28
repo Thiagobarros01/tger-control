@@ -1,0 +1,36 @@
+﻿server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tger_control}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+        use_jdbc_metadata_defaults: false
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+jwt:
+  emissor: ${JWT_EMISSOR:tger-control}
+  segredo: ${JWT_SEGREDO:troque-este-segredo-para-producao}
+  expiracao-em-minutos: ${JWT_EXPIRACAO_MINUTOS:120}
+
+logging:
+  level:
+    root: INFO
+    br.com.tgercontrol: DEBUG
+
+app:
+  seed-admin: true
+  seed-admin-email: admin@local
+  seed-admin-senha: admin

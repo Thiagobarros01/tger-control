@@ -13,7 +13,8 @@ spring:
       hibernate:
         format_sql: true
         jdbc:
-          time_zone: America/Sao_Paulo
+          time_zone: UTC
+        use_jdbc_metadata_defaults: false
     open-in-view: false
   flyway:
     enabled: true

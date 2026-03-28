@@ -3,7 +3,7 @@ package br.com.tgercontrol.modulo.ti.dto;
 import br.com.tgercontrol.modulo.ti.entity.StatusContrato;
 import br.com.tgercontrol.modulo.ti.entity.TipoTermo;
 import java.time.LocalDate;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -19,8 +19,8 @@ public class ContratoTermoResposta {
     private StatusContrato status;
     private LocalDate dataInicio;
     private LocalDate dataFim;
-    private OffsetDateTime dataCriacao;
-    private OffsetDateTime dataAtualizacao;
+    private LocalDateTime dataCriacao;
+    private LocalDateTime dataAtualizacao;
     private String usuarioCriacao;
     private String usuarioAtualizacao;
 }

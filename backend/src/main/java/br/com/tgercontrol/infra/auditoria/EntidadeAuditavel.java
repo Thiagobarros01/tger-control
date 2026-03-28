@@ -3,7 +3,7 @@ package br.com.tgercontrol.infra.auditoria;
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.MappedSuperclass;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.data.annotation.CreatedBy;
@@ -20,11 +20,11 @@ public abstract class EntidadeAuditavel {
 
     @CreatedDate
     @Column(name = "data_criacao", nullable = false, updatable = false)
-    private OffsetDateTime dataCriacao;
+    private LocalDateTime dataCriacao;
 
     @LastModifiedDate
     @Column(name = "data_atualizacao")
-    private OffsetDateTime dataAtualizacao;
+    private LocalDateTime dataAtualizacao;
 
     @CreatedBy
     @Column(name = "usuario_criacao", length = 120, updatable = false)

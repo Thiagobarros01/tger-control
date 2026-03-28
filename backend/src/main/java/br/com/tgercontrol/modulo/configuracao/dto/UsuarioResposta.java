@@ -1,7 +1,7 @@
 package br.com.tgercontrol.modulo.configuracao.dto;
 
 import br.com.tgercontrol.modulo.configuracao.entity.Papel;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import java.util.Set;
 import lombok.Builder;
 import lombok.Getter;
@@ -20,8 +20,8 @@ public class UsuarioResposta {
     private String email;
     private boolean ativo;
     private Set<Papel> roles;
-    private OffsetDateTime dataCriacao;
-    private OffsetDateTime dataAtualizacao;
+    private LocalDateTime dataCriacao;
+    private LocalDateTime dataAtualizacao;
     private String usuarioCriacao;
     private String usuarioAtualizacao;
 }

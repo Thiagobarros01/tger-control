@@ -5,8 +5,7 @@ import br.com.tgercontrol.infra.security.JwtService;
 import br.com.tgercontrol.modulo.configuracao.dto.AutenticacaoRequest;
 import br.com.tgercontrol.modulo.configuracao.dto.AutenticacaoResposta;
 import br.com.tgercontrol.modulo.configuracao.repository.UsuarioRepository;
-import java.time.OffsetDateTime;
-import java.time.ZoneOffset;
+import java.time.LocalDateTime;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -39,7 +38,7 @@ public class AutenticacaoService {
         Set<String> roles = usuario.getRoles().stream().map(Enum::name).collect(Collectors.toSet());
 
         String token = jwtService.gerarToken(email, roles.stream().toList());
-        OffsetDateTime expiracao = OffsetDateTime.now(ZoneOffset.UTC).plusMinutes(jwtPropriedades.getExpiracaoEmMinutos());
+        LocalDateTime expiracao = LocalDateTime.now().plusMinutes(jwtPropriedades.getExpiracaoEmMinutos());
 
         return AutenticacaoResposta.builder()
             .token(token)

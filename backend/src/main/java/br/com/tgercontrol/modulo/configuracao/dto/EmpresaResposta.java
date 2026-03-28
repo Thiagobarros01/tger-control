@@ -1,6 +1,6 @@
 package br.com.tgercontrol.modulo.configuracao.dto;
 
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -10,8 +10,8 @@ public class EmpresaResposta {
     private Long id;
     private String descricao;
     private String cnpj;
-    private OffsetDateTime dataCriacao;
-    private OffsetDateTime dataAtualizacao;
+    private LocalDateTime dataCriacao;
+    private LocalDateTime dataAtualizacao;
     private String usuarioCriacao;
     private String usuarioAtualizacao;
 }

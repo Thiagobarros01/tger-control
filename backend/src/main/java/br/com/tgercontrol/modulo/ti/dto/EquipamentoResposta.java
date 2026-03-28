@@ -3,7 +3,7 @@ package br.com.tgercontrol.modulo.ti.dto;
 import br.com.tgercontrol.modulo.ti.entity.StatusEquipamento;
 import br.com.tgercontrol.modulo.ti.entity.TipoEquipamento;
 import java.math.BigDecimal;
-import java.time.OffsetDateTime;
+import java.time.LocalDateTime;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -25,8 +25,8 @@ public class EquipamentoResposta {
     private String adicionais;
     private StatusEquipamento status;
     private BigDecimal valor;
-    private OffsetDateTime dataCriacao;
-    private OffsetDateTime dataAtualizacao;
+    private LocalDateTime dataCriacao;
+    private LocalDateTime dataAtualizacao;
     private String usuarioCriacao;
     private String usuarioAtualizacao;
 }

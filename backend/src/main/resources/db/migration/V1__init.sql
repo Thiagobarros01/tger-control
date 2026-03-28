@@ -10,8 +10,8 @@
     email VARCHAR(150) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
     ativo BOOLEAN NOT NULL,
-    data_criacao TIMESTAMPTZ NOT NULL,
-    data_atualizacao TIMESTAMPTZ,
+    data_criacao TIMESTAMP NOT NULL,
+    data_atualizacao TIMESTAMP,
     usuario_criacao VARCHAR(120),
     usuario_atualizacao VARCHAR(120)
 );
@@ -26,8 +26,8 @@ CREATE TABLE empresa (
     id BIGSERIAL PRIMARY KEY,
     descricao VARCHAR(200) NOT NULL,
     cnpj VARCHAR(20) NOT NULL UNIQUE,
-    data_criacao TIMESTAMPTZ NOT NULL,
-    data_atualizacao TIMESTAMPTZ,
+    data_criacao TIMESTAMP NOT NULL,
+    data_atualizacao TIMESTAMP,
     usuario_criacao VARCHAR(120),
     usuario_atualizacao VARCHAR(120)
 );
@@ -47,8 +47,8 @@ CREATE TABLE equipamento (
     adicionais VARCHAR(500),
     status VARCHAR(30) NOT NULL,
     valor NUMERIC(12,2),
-    data_criacao TIMESTAMPTZ NOT NULL,
-    data_atualizacao TIMESTAMPTZ,
+    data_criacao TIMESTAMP NOT NULL,
+    data_atualizacao TIMESTAMP,
     usuario_criacao VARCHAR(120),
     usuario_atualizacao VARCHAR(120),
     CONSTRAINT fk_equipamento_responsavel FOREIGN KEY (responsavel_id) REFERENCES usuario(id)
@@ -62,8 +62,8 @@ CREATE TABLE contrato_termo (
     status VARCHAR(30) NOT NULL,
     data_inicio DATE,
     data_fim DATE,
-    data_criacao TIMESTAMPTZ NOT NULL,
-    data_atualizacao TIMESTAMPTZ,
+    data_criacao TIMESTAMP NOT NULL,
+    data_atualizacao TIMESTAMP,
     usuario_criacao VARCHAR(120),
     usuario_atualizacao VARCHAR(120),
     CONSTRAINT fk_contrato_responsavel FOREIGN KEY (responsavel_id) REFERENCES usuario(id),
